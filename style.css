@@ -262,3 +262,106 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Student Password Page Styling ===== */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fdf6e3, #f5deb3);
+}
+
+/* Push content below navbar */
+.container {
+    margin: 100px auto;
+}
+
+/* Centered container */
+.container {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Title */
+.container h2 {
+    margin-bottom: 10px;
+    color: #cc5500;
+    font-weight: 600;
+}
+
+/* Subtitle */
+.container p {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Password input */
+.container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.container input:focus {
+    border-color: #ff9933;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 153, 51, 0.4);
+}
+
+/* Button */
+.container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #ff9933;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.container button:hover {
+    background: #e68a00;
+    transform: translateY(-2px);
+}
+
+/* Error message */
+#error {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 10%;
+  gap: 60px;
+}
+
+.intro-text {
+  flex: 1;
+}
+
+.intro-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.intro-image img {
+  width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}

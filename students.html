@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Access</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+<div class="logo">
+  <img src="logo.png" alt="ISKCON Logo">
+  <span>ISKCON Sunday School</span>
+</div>
+
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="students.html">Assignments</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <div class="container">
+        <h2>Student Access Portal</h2>
+        <p>Please enter the Sunday School password.</p>
+
+        <input type="password" id="password" placeholder="Enter password">
+        <button onclick="checkPassword()">Enter</button>
+
+        <p id="error" style="color: red;"></p>
+    </div>
+
+<script>
+async function hashPassword(password) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function checkPassword() {
+    const input = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    const hashedInput = await hashPassword(input);
+
+    // Replace this hash with your own generated one
+    const correctHash = "ca5ff466e9e2d1467494ec4cb86ef0e65d093d1294b7191cbaac45bd85145eec";
+
+    if (hashedInput === correctHash) {
+        window.location.href = "assignments-protected.html";
+    } else {
+        error.textContent = "Incorrect password.";
+    }
+}
+</script>
+
+</body>
+</html>
